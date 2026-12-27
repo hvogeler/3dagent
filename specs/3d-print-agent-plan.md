@@ -127,6 +127,10 @@ Skills in `.claude/skills/`: `3d-print` (orchestrator with two user checkpoints)
 
 **Fourth print, cable clip v2 (2026-12-27): levelling ran, user reports it looks good.** 10 mm wide, 5 mm brim, estimated 14 min, black PLA. The plate was cleaned with alcohol too, so levelling, brim and cleaning all changed at once. Open: the user counted about 12 levelling points and remembers about 4 from Bambu Studio; compare by capturing a job sent from Bambu Studio. Skills updated with the start sequence, levelling guard, connection limit and brim rule.
 
+**Slicing learnings, bridge pivot part (2026-12-27):** (1) `enable_support=1` alone can yield no support at all while every `slice.py` check passes: the default `support_remove_small_overhang=1` drops small features such as 4 mm pins, and `support_threshold_angle=30` misses slopes of about 31 degrees. Always confirm `; FEATURE: Support` in the G-code. Used here: `support_type=normal(auto)`, `support_remove_small_overhang=0`, `support_threshold_angle=40`. (2) 100% infill fails with the default grid pattern; add `--set sparse_infill_pattern=zig-zag`.
+
+**Fifth print, bridge pivot part (2026-12-27): success, user reports a perfect fit.** White PLA, 5 walls, 100% infill, supports as above, levelling verified by the guard, finished without errors. It was sliced for the Textured PEI Plate (60 C, Z offset -0.04 mm) but printed on the smooth PEI plate; the first layer stuck well. Ask which plate is mounted before slicing: `slice.py` assumes textured, and the profile uses 55 C on smooth PEI.
+
 ## 9. Next steps
 
 Done: status, camera, FTPS upload, print start (needs Developer Mode), slicing with G-code checks, packaging, skills.

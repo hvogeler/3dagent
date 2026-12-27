@@ -1,0 +1,1 @@
+{"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-27T16:30:00Z"}, "title": "Bridge pivot", "units": "metric", "couldInjure": true, "risks": ["child"], "suggest": [{"title": "Build it", "about": "Print the bracket and fit the bridge"}], "safetyCheck": {"risks": ["child"], "outcome": "done", "at": "2026-12-27T16:33:38.905Z"}}

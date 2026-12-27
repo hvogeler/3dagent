@@ -1,0 +1,18 @@
+{"title": "Try it", "about": "Raise and lower the bridge on its new pivot", "show": "world", "format": "4.160", "physics": 8, "result": "simulated",
+ "place": "playroom",
+ "design": {"fixed": true, "standIns": {"screw_left": [], "screw_right": []}},
+ "joints": {"swing": {"friction": "0.01 N·m", "sound": "plain"}},
+ "props": {
+  "car": {"model": "toy_car", "at": ["190 mm", "-60 mm", 0], "turn": [0, 0, "30 deg"]},
+  "block": {"model": "toy_block", "at": ["150 mm", "40 mm", 0]}},
+ "grips": {"deck": {"kind": "edge", "at": [0, "-134 mm", "-3 mm"], "from": [0, -1, 0], "thumb": [0, 0, 1]}},
+ "camera": {"from": ["55 deg", "12 deg"], "at": [0, "-50 mm", "70 mm"], "span": "420 mm"},
+ "scenes": [
+  {"title": "Raise the bridge", "duration": "8 s", "expect": ["joint of swing under 5 deg"], "inputs": ["40 mm <= bracket.width <= 46 mm"],
+   "steps": [
+    {"t": "0.6 s", "for": "1.8 s", "drive": "swing", "to": "68 deg", "grip": "deck", "hold": "0.8 s", "button": "Raise it"},
+    {"t": "4 s", "for": "1.8 s", "drive": "swing", "to": "0 deg", "grip": "deck", "button": "Lower it"}]},
+  {"title": "Close look", "duration": "5 s", "expect": [], "inputs": ["40 mm <= bracket.width <= 46 mm"],
+   "camera": {"from": ["70 deg", "14 deg"], "at": ["bracket", "10 mm", "-8 mm", "16 mm"], "span": "110 mm"},
+   "steps": [{"t": "0.4 s", "for": "2 s", "drive": "swing", "to": "68 deg", "button": "Turn the pivot"},
+    {"t": "2.8 s", "for": "1.8 s", "drive": "swing", "to": "0 deg", "button": "Turn it back"}]}]}

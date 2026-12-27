@@ -1,0 +1,93 @@
+partdown 3
+part "Pivot bracket" {
+  // why: printed on its back, PLA holds the pins and arms better than PETG in the tests.
+  material "PLA"
+  color "#d6c79c"
+  made by print(walls: 5, infill: 100, supports: true)
+  or made by print(walls: 5, infill: 100, supports: true), material "PETG", warning "A pin can break off under a hard shove"
+
+  param width = 43.1 mm in 40..46 mm "Width over the arms"
+  param plate_h = 13.1 mm in 11..15 mm "Plate height"
+  // why: the original is about 3.0. The extra 0.7 keeps the arms from tearing off at the screws.
+  param plate_t = 3.7 mm in 2.5..4 mm "Plate thickness"
+  // why: the original is about 3.0. The extra 0.5 goes inward, where the photos show about 2 mm of room beside the deck.
+  param arm_t = 3.5 mm in 2.5..4 mm "Arm thickness"
+  // why: measured by the user, center to center.
+  param screw_gap = 25.5 mm in 23..27 mm "Screw spacing"
+  param screw_d = 3.5 mm in 3..4.5 mm "Screw hole"
+  param slot_extra = 0.4 mm in 0.2..2 mm "Sideways screw play"
+  // why: the user only has the original screws, so the plastic under each head must stay 3 mm.
+  param grip = 3 mm in 2..3.4 mm "Plastic under the screw head"
+  // rough: the heads look about 5 to 5.6 across in the photos.
+  param recess_d = 6.6 mm in 5..8 mm "Screw head recess"
+  param screw_z = 6.9 mm in 5..8 mm "Screw height"
+  // why: the user measured the original pins at 3.5 and the holes in the green sides at 4.0.
+  param pin_d = 3.5 mm in 2.8..3.8 mm "Pin diameter"
+  // why: the green sides are 3.0 thick, so 1 mm of pin shows outside them.
+  param pin_len = 4 mm in 3..5 mm "Pin length"
+  // rough: this and the arm sizes below are scaled from photos.
+  param pin_out = 9.8 mm in 8..12 mm "Pin distance from the wood"
+  param pin_z = 20.2 mm in 18..22 mm "Pin height"
+  param tip_r = 5.4 mm in 4.5..6 mm "Arm tip radius"
+  param arm_back = 14.4 mm in 13.1..16 mm "Arm height at the wood"
+  param root_r = 2.2 mm in 0.5..2.5 mm "Corner rounding"
+
+  // Tangent points, so the straight arm edges run smoothly into the round tip.
+  let low = [-plate_t, 0]
+  let low_d = sqrt((pin_out - plate_t) * (pin_out - plate_t) + pin_z * pin_z)
+  let low_a = atan2(-pin_z, pin_out - plate_t) - acos(tip_r / low_d)
+  let high_d = sqrt(pin_out * pin_out + (arm_back - pin_z) * (arm_back - pin_z))
+  let high_a = atan2(arm_back - pin_z, pin_out) + acos(tip_r / high_d)
+
+  // The plate that screws to the wood.
+  sketch plate_plan on xz { outline = rect(width, plate_h, center: [0, plate_h / 2]) }
+  plate = extrude(plate_plan, plate_t)
+
+  // The two arms that reach out and up to the pivot.
+  sketch arm_right_plan on yz(width / 2 - arm_t) {
+    body = polygon([[0, 0], [0, arm_back], [-pin_out + tip_r * cos(high_a), pin_z + tip_r * sin(high_a)], [-pin_out, pin_z], [-pin_out + tip_r * cos(low_a), pin_z + tip_r * sin(low_a)], low])
+    tip = circle(r: tip_r, center: [-pin_out, pin_z])
+    outline = body + tip
+  }
+  arm_right = extrude(arm_right_plan, arm_t)
+  arm_left = mirror(arm_right, across: yz)
+
+  // Takes the sharp edge off the arms for small hands.
+  soft_outside = chamfer(edges(arm_right.end) + edges(arm_left.arm_right.end), 0.4 mm)
+
+  // Rounded inside corners, because the old part snapped at the foot of its arm.
+  corners = fillet(edges(plate.front + plate.top, arm_right + arm_left, concave), root_r)
+
+  // The pins that the green bridge sides turn on.
+  sketch pin_right_plan on yz(width / 2 - 1 mm) { disc = circle(d: pin_d, center: [-pin_out, pin_z]) }
+  pin_right = extrude(pin_right_plan, pin_len + 1 mm)
+  sketch pin_left_plan on yz(-width / 2 + 1 mm) { disc = circle(d: pin_d, center: [-pin_out, pin_z]) }
+  pin_left = extrude(pin_left_plan, pin_len + 1 mm, down: true)
+
+  // Small rounding at the foot of each pin, as on the original.
+  pin_roots = fillet(edges(pin_right.sides, arm_right, concave) + edges(pin_left.sides, arm_left, concave), 0.5 mm)
+
+  // Eases the pins into their holes.
+  pin_tips = chamfer(edges(pin_right.end, pin_right.sides) + edges(pin_left.end, pin_left.sides), 0.4 mm)
+
+  // Recesses that let the original screws reach as deep as before.
+  sketch recess_plan on xz(plate_t + 3 mm) {
+    left_recess = slot(from: [-screw_gap / 2 - slot_extra / 2, screw_z], to: [-screw_gap / 2 + slot_extra / 2, screw_z], width: recess_d)
+    right_recess = slot(from: [screw_gap / 2 - slot_extra / 2, screw_z], to: [screw_gap / 2 + slot_extra / 2, screw_z], width: recess_d)
+  }
+  recesses = cut(recess_plan, depth: plate_t + 3 mm - grip)
+
+  // Screw holes, as short slots for a little sideways play.
+  sketch slot_plan on plate.front {
+    left_slot = slot(from: [-screw_gap / 2 - slot_extra / 2, screw_z], to: [-screw_gap / 2 + slot_extra / 2, screw_z], width: screw_d)
+    right_slot = slot(from: [screw_gap / 2 - slot_extra / 2, screw_z], to: [screw_gap / 2 + slot_extra / 2, screw_z], width: screw_d)
+  }
+  slots = cut(slot_plan)
+
+  // why: on its back it is strongest at the arms, and has the most contact with the bed.
+  frame print_bed = place(plate.back, at: [0, 0])
+  frame wall = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pivot = place(origin: [0, -pin_out, pin_z], z: [-1, 0, 0], x: [0, -1, 0])
+  frame seat_left = place(origin: [-screw_gap / 2, -grip, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat_right = place(origin: [screw_gap / 2, -grip, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+}

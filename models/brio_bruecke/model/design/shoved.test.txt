@@ -1,0 +1,66 @@
+{
+ "title": "Hard shove",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "bracket",
+ "inputs": [
+  "bracket.pin_out",
+  "deck.mass",
+  "abs(bracket.screw_gap - 25.5 mm) < 1 mm",
+  "bracket.grip"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dfqge3q2166136261;axis=z;parts=3uvj5,1,1 czyni,2,2 tp2r7,1,1;3uvj5:contact=-25.5,25.5,-25.5,25.5 -15.2,0,-15.2,0 0,25.6,0,25.6;czyni:contact=-25.5,25.5,-15.5,10,-10,15.5 -15.2,0,-5,-5,0,0 0,25.6,4.1,4.1,9.7,9.7;tp2r7:contact=-25.5,25.5,-24.8,24.8 -15.2,0,-15.2,-4 0,25.6,11.2,25.6;3uvj5:material=Beech;czyni:material=304 stainless;bracket.pin_out @ bracket.pin_out:mm1:9.8 @ bracket.pin_out=9.8;deck.mass @ deck.mass:g1:60.05793 @ deck.mass=60.05793;abs(bracket.screw_gap - 25.5 mm) < 1 mm @ bracket.screw_gap:mm1:25.5 @ abs(bracket.screw_gap-25.5) < 1=true;bracket.grip @ bracket.grip:mm1:3 @ bracket.grip=3;3uvj5:layout=30800,0,-17,-60,31.5,51.1,15.2,25.6;tp2r7:layout=7220,0,0,-76.9,24.7,51.1,15.2,25.6;making=iyvxux;weighed=1a19wc,qhhciq;#=1mb83lc",
+  "touches": "0=1;0:3uvj5=1;0:czyni=1;1=1;1:3uvj5=1;1:czyni=1;2=1;2:3uvj5=1;3=1;3:3uvj5=1;3:tp2r7=1",
+  "strength": "formed=",
+  "answer": "source=dfqge3q2166136261;axis=z;solid=3589198483;strength=244515852;up=[0,0,1];asked=4096069576;seconds=9",
+  "edges": "2jt96m=x -15.55~-9.95 -16.25~-9.25 middle max0:-12.95 min1:-12.55,z 4.1~9.7 3.6~10.2 middle min2:5.15 min3:8.65|slots concave [0,1,0] from [-14.7,-3,5.15] to [-12.95,0,8.65] 0t7z-lbb2-157-kjeb-mnwq-@0u6e|slots concave [0,1,0] from [-12.55,-3,5.15] to [-10.8,0,8.65] 0t7z-r8c9-157-69kt-mnwq-@64kx|slots flat [0,0,1] from [-12.95,-3,5.15] to [-12.55,0,5.15] 0t7z-m3x4-100-92gn-@e5hx|slots flat [0,0,-1] from [-12.95,-3,8.65] to [-12.55,0,8.65] 0t7z-m3x4-100-fse2-@d7ic;8lbgvo=x 9.95~15.55 9.25~16.25 middle max0:12.55 min1:12.95,z 4.1~9.7 3.6~10.2 middle min2:5.15 min3:8.65|slots concave [0,1,0] from [10.8,-3,5.15] to [12.55,0,8.65] 0t7z-em1k-157-784o-kjeb-@6m1d|slots concave [0,1,0] from [12.95,-3,5.15] to [14.7,0,8.65] 0t7z-xpmj-157-mnwq-kjeb-@4heu|slots flat [0,0,1] from [12.55,-3,5.15] to [12.95,0,5.15] 0t7z-s0yb-100-ywxq-@7keq|slots flat [0,0,-1] from [12.55,-3,8.65] to [12.95,0,8.65] 0t7z-s0yb-100-7y37-@hpjl"
+ },
+ "partBox": [
+  [-25.55,-15.2,0],
+  [25.55,0,25.59]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Left screw",
+   "faces": [
+    "recesses flat [0,-1,0] from [-16.25,-3,3.6] to [-9.25,-3,10.2] 0t7z-m3x4-56-zj8e-@7as2"
+   ],
+   "between": {
+    "x": ["-15.55 mm","-9.95 mm"],
+    "z": ["4.1 mm","9.7 mm"]
+   }
+  },
+  {
+   "name": "Right screw",
+   "faces": [
+    "recesses flat [0,-1,0] from [9.25,-3,3.6] to [16.25,-3,10.2] 0t7z-s0yb-56-6f3z-@7as2"
+   ],
+   "between": {
+    "x": ["9.95 mm","15.55 mm"],
+    "z": ["4.1 mm","9.7 mm"]
+   }
+  },
+  {
+   "name": "Wood",
+   "faces": [
+    "plate flat [0,1,0] from [-21.15,0,0] to [21.15,0,14.4] 0t7z-lpm3-89-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bridge",
+   "faces": [
+    "pin_right convex [1,0,0] from [22.05,-11.55,18.45] to [25.15,-8.05,21.95] 0t7z-lpm3-278-@t6q8"
+   ],
+   "force": [0,"-60 N",0]
+  }
+ ]
+}

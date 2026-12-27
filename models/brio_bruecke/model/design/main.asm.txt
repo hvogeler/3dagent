@@ -1,0 +1,12 @@
+partdown 3
+assembly "Bridge pivot" {
+  use bracket = part("bracket.part")
+  use tower = part("tower.part")
+  use deck = part("deck.part")
+  use screw_left = part("screw.part")
+  use screw_right = part("screw.part")
+  joint mount = fixed(bracket.wall, tower.face)
+  joint swing = revolute(bracket.pivot, deck.axle, limit: 0..75 deg, at: 0 deg, same_way: true)
+  joint left_screw = fixed(bracket.seat_left, screw_left.under)
+  joint right_screw = fixed(bracket.seat_right, screw_right.under)
+}

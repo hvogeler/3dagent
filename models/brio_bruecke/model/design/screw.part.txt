@@ -1,0 +1,17 @@
+partdown 3
+part "Original screw" {
+  material "304 stainless"
+  bought
+  designation "The original screw"
+  // rough: sizes guessed from the photos.
+  param d = 2.9 mm in 2..4 mm "Thread diameter"
+  param head_d = 5.6 mm in 4..7 mm "Head diameter"
+  sketch shaft_plan on xy { disc = circle(d: d) }
+  shaft = extrude(shaft_plan, 13 mm, down: true)
+  sketch head_plan on xy { disc = circle(d: head_d) }
+  head = extrude(head_plan, 2 mm)
+  soft = fillet(edges(head.top, head.sides), 1 mm)
+  sketch star on xy(2 mm) { star = ngon(6, across: 2 mm) }
+  drive = cut(star, depth: 1 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

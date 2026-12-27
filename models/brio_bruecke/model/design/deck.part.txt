@@ -1,0 +1,31 @@
+partdown 3
+part "Bridge deck" {
+  use bracket = part("bracket.part")
+  material "Beech" (density: 700 kg/m3, modulus: 11 GPa, yield: 40 MPa)
+  color "#dba972"
+  bought
+  designation "Your original bridge deck"
+  // rough: a stand-in for the deck and its green sides, guessed from the photos.
+  // why: measured by the user.
+  param bore_d = 4 mm in 3.5..5 mm "Pivot hole"
+  param side_t = 3 mm in 2..5 mm "Green side thickness"
+  let inner = bracket.width / 2 + 0.2 mm
+  sketch wide_plan on yz(-inner - 1 mm) { outline = rect(131 mm, 12 mm, center: [-74.5 mm, -3 mm]) }
+  wide = extrude(wide_plan, 2 * inner + 2 mm)
+  sketch tongue_plan on yz(-15 mm) { outline = rect(20.8 mm, 8 mm, center: [-4.6 mm, -1 mm]) }
+  tongue = extrude(tongue_plan, 30 mm)
+  sketch rail_plan on wide.top { rails = rect(5 mm, 320 mm, center: [-12 mm, 0]) + rect(5 mm, 320 mm, center: [12 mm, 0]) }
+  rails = cut(rail_plan, depth: 3 mm)
+  sketch side_plan on yz(inner) {
+    ear = slot(from: [0, 0], to: [-20 mm, 0], width: 10 mm)
+    panel = polygon([[-14 mm, -9 mm], [-14 mm, 5 mm], [-34 mm, 18 mm], [-118 mm, 18 mm], [-138 mm, 5 mm], [-138 mm, -9 mm]], corner: 1.5 mm)
+    windows = repeat(polygon([[-6 mm, 6 mm], [6 mm, 6 mm], [0, 14 mm]], corner: 1 mm), at: [[-38 mm, 0], [-57 mm, 0], [-76 mm, 0], [-95 mm, 0], [-114 mm, 0]])
+    bore = circle(d: bore_d)
+    outline = ear + panel - windows - bore
+  }
+  side_right = extrude(side_plan, side_t)
+  side_left = mirror(side_right, across: yz)
+  color side_right "#1f8a4c"
+  color side_left "#1f8a4c"
+  frame axle = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+}
