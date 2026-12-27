@@ -1,0 +1,8 @@
+.env
+jobs/
+snapshots/
+slice_out/
+profiles/
+models/**/out/
+__pycache__/
+.DS_Store

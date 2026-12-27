@@ -1,0 +1,5 @@
+{
+  "_comment": "Maps AMS filament type -> Bambu Studio filament preset name (user or system preset). Types without an entry make slice.py stop and ask.",
+  "PLA": "Das Filament PLA",
+  "PETG": "Das Filament PETG Clear"
+}
