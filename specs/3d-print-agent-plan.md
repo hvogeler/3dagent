@@ -133,6 +133,8 @@ Skills in `.claude/skills/`: `3d-print` (orchestrator with two user checkpoints)
 
 **Shorter start (2026-12-29):** the user found the start much slower than a manual Bambu Studio print. `bambu_print.py` now sends `flow_cali` and `vibration_cali` false; `bed_leveling` stays true. Suspected cause, not yet verified on a print. The `G29 A` command was already adaptive (object footprint only).
 
+**Sixth print, test_cube2 (2026-12-29): success.** 15 mm open-top hollow box (3 mm walls/floor), white PLA (slot 4), 0.20 mm Standard, 15% infill, textured PEI plate, no brim (225 mm2 footprint). Est. 17.5 min, 2.14 g; actual ~19 min (10:57 -> 11:16), 75/75 layers, no errors, no HMS. Levelling ran (guard stages 54 -> 14 -> 1, verdict `levelled`). Startup also briefly reported stage codes 77 and 255, not in the known list (transient init stages?). Two quirks seen: (1) the dashboard `/api/status` served stale state right after start (previous job shown as FINISH with cold temps while the live printer was RUNNING the new job) — `bambu_status.py` (direct MQTT) is the source of truth; (2) the 15 mm cube was not visible in any camera frame (wide-angle from the rear, small part out of frame), so first-layer checks need the user's eyes at the printer. User measurements/feedback: pending.
+
 ## 9. Next steps
 
 Done: status, camera, FTPS upload, print start (needs Developer Mode), slicing with G-code checks, packaging, skills.
