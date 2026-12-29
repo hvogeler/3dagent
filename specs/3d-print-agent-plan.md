@@ -131,6 +131,8 @@ Skills in `.claude/skills/`: `3d-print` (orchestrator with two user checkpoints)
 
 **Fifth print, bridge pivot part (2026-12-27): success, user reports a perfect fit.** White PLA, 5 walls, 100% infill, supports as above, levelling verified by the guard, finished without errors. It was sliced for the Textured PEI Plate (60 C, Z offset -0.04 mm) but printed on the smooth PEI plate; the first layer stuck well. Ask which plate is mounted before slicing: `slice.py` assumes textured, and the profile uses 55 C on smooth PEI.
 
+**Shorter start (2026-12-29):** the user found the start much slower than a manual Bambu Studio print. `bambu_print.py` now sends `flow_cali` and `vibration_cali` false; `bed_leveling` stays true. Suspected cause, not yet verified on a print. The `G29 A` command was already adaptive (object footprint only).
+
 ## 9. Next steps
 
 Done: status, camera, FTPS upload, print start (needs Developer Mode), slicing with G-code checks, packaging, skills.

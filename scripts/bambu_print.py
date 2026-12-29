@@ -23,7 +23,7 @@ name = a.file.removesuffix(".gcode.3mf")
 cmd = {"print": {"sequence_id": "100", "command": "project_file", "param": "Metadata/plate_1.gcode",
     "project_id": "0", "profile_id": "0", "task_id": "0", "subtask_id": "0", "subtask_name": name,
     "url": f"ftp:///{a.file}", "md5": "", "timelapse": True, "bed_type": a.bed, "bed_leveling": True,  # one "l", as Bambu Studio sends it
-    "flow_cali": True, "vibration_cali": True, "layer_inspect": False, "use_ams": True,
+    "flow_cali": False, "vibration_cali": False, "layer_inspect": False, "use_ams": True,
     "ams_mapping": [a.slot - 1], "skip_objects": None}}
 state, sent = {}, []
 def on_connect(c, u, f, rc, p=None):
